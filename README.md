@@ -1,11 +1,27 @@
-# HistCaliper
+# <img src="assets/histcaliper.png" width="42" align="center" alt=""> HistCaliper
 
-Official Python implementation for **HistCaliper: A Scholar-Calibrated LLM Framework for Quantitative Historical Analysis via Idea Graph Induction** (AAAI 2027).  
-Yating Pan, Qi Su and Jun Wang · Peking University
+**HistCaliper: A Scholar-Calibrated LLM Framework for Quantitative Historical Analysis via Idea Graph Induction**  
+Yating Pan, Qi Su and Jun Wang · Peking University · **AAAI 2027**
 
-[IdeaGraph on Hugging Face](https://huggingface.co/datasets/YatingPan/HistCaliper_IdeaGraph) · [Data schema](https://huggingface.co/datasets/YatingPan/HistCaliper_IdeaGraph#schema) · [Citation](#citation)
+[![HistCaliper framework showing scholar calibration, idea graph induction, historical representations and measurements](assets/framework.png)](assets/framework.png)
 
-HistCaliper extracts typed, directed graphs from Chinese and Latin text with an LLM. This repository contains the prompts, extraction interface, graph evaluator and analysis routines.
+*Figure 1. Overview of HistCaliper.*
+
+## Abstract
+
+Large language models (LLMs) now support quantitative history through information extraction and data analysis, especially in intellectual history. Yet three limitations hinder their adoption in historical research: existing work (i) operationalizes ideas as lexical forms rather than the broader, more abstract constructs historians study; (ii) stays confined to information extraction or diachronic case studies, leaving long-horizon historical patterns out of reach; and (iii) rarely traces findings back to sources for interpretation.
+
+To address these gaps, we propose HistCaliper, a scholar-calibrated, LLM-driven framework for large-scale idea graph induction and quantitative historical analysis. Guided by a research protocol reconciled among domain scholars, LLMs induce source-grounded idea graphs from historical texts, which HistCaliper organizes into macro-level representations with computable features for long-horizon historical discovery.
+
+We apply it to Chinese and Latin classics spanning 2,500 years. On a gold benchmark annotated by human experts, it substantially outperforms general and domain-specific information extraction and LLM prompting baselines on all metrics, improving entity and evidence F₁ by 6.2 and 10.0 points and more than doubling relation F₁ over the strongest baselines, with consistent gains across eight LLMs. In large-scale historical analysis, it provides strong support for three well-known propositions, backed by computed evidence and located sources. HistCaliper thus moves LLM-driven historical research toward a scholar-centered, traceable paradigm at scale.
+
+## Research protocol
+
+[**English protocol**](prompts/Protocol_EN.md) · [**中文协议**](prompts/Protocol_ZH.md) · [**IdeaGraph on Hugging Face**](https://huggingface.co/datasets/YatingPan/HistCaliper_IdeaGraph) · [**Citation**](#citation)
+
+The extraction pipeline loads the English protocol for Latin passages (`la`) and the Chinese protocol for Chinese passages (`zh`). Both cover entity identification, claim boundaries, relation direction and textual evidence.
+
+## Repository
 
 | Module | Input | Output |
 | --- | --- | --- |
