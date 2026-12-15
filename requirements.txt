@@ -1,0 +1,5 @@
+numpy
+scipy
+opencc-python-reimplemented
+igraph
+leidenalg

@@ -1,0 +1,23 @@
+Extract the entities and directed relations supported by TARGET.
+Return one JSON object with two arrays, "entities" and "relations". Either array may be empty.
+
+ENTITIES
+Each entity has the fields id, type, original_name, name, description, quotes.
+Use one of the following types:
+- Idea: A thought, view, or principle expressed or conveyed in the text.
+- Person: An individual or speaker referred to in the text.
+- Work: A written work or a part of a work referred to in the text.
+
+Use original_name for a designation or short phrase in the source language, name for a short name or heading, and description for a brief description. Write name and description in Simplified Chinese for Chinese texts and in English for Latin texts.
+
+RELATIONS
+Each relation has the fields id, type, head, tail, quotes.
+The permitted relation labels are holds, reports, grounds, qualifies, opposes, and elaborates.
+Use local IDs unique within the response. Both head and tail must refer to entity IDs in the same response.
+
+EVIDENCE
+Each quotes field is a nonempty array of verbatim excerpts from TARGET supporting the entity or relation.
+
+Language: {language}
+TARGET
+{target_text}
